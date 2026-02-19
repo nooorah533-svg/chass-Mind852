@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>رمضانيات | المبادرة المدرسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN SYSTEM
+   ============================================================ */
+:root {
+  --bg-deep:    #050d0a;
+  --bg-main:    #080f0b;
+  --bg-card:    #0e1a12;
+  --bg-card2:   #121f16;
+  --bg-glass:   rgba(14,26,18,0.85);
+
+  --emerald:    #00c170;
+  --emerald2:   #00a85f;
+  --emerald-dim: rgba(0,193,112,0.12);
+  --emerald-glow: rgba(0,193,112,0.35);
+
+  --gold:       #f5c842;
+  --gold2:      #e8b020;
+  --gold3:      #d4960a;
+  --gold-dim:   rgba(245,200,66,0.12);
+  --gold-glow:  rgba(245,200,66,0.4);
+
+  --copper:     #c87941;
+  --rose:       #e8445a;
+  --sapphire:   #3b82f6;
+  --violet:     #8b5cf6;
+  --teal:       #14b8a6;
+
+  --text:       #eef2ec;
+  --text2:      #a8b5a2;
+  --text3:      #637059;
+
+  --border:     rgba(0,193,112,0.12);
+  --border2:    rgba(245,200,66,0.15);
+  --border3:    rgba(255,255,255,0.06);
+
+  --r-sm:  10px;
+  --r-md:  16px;
+  --r-lg:  22px;
+  --r-xl:  30px;
+  --r-2xl: 40px;
+
+  --shadow-card: 0 4px 30px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(0,193,112,0.2);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { font-size:16px; scroll-behavior:smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: 'Cairo', sans-serif; cursor: pointer; border: none; outline: none; }
+input { font-family: 'Cairo', sans-serif; }
+
+/* ============================================================
+   CANVAS BACKGROUND
+   ============================================================ */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MAIN SHELL
+   ============================================================ */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+.screen {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  animation: screenIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.screen.active { display: flex; }
+
+@keyframes screenIn {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ============================================================
+   SPLASH / ONBOARDING
+   ============================================================ */
+#splashScreen {
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+  gap: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(0,193,112,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(245,200,66,0.08) 0%, transparent 50%);
+}
+
+.splash-lantern {
+  font-size: 80px;
+  animation: lanternSway 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(245,200,66,0.6));
+  margin-bottom: 8px;
+}
+@keyframes lanternSway {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.splash-moon {
+  font-size: 44px;
+  animation: moonPulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(245,200,66,0.8));
+  margin-bottom: 20px;
+}
+@keyframes moonPulse {
+  0%,100% { filter: drop-shadow(0 0 20px rgba(245,200,66,0.8)); }
+  50%      { filter: drop-shadow(0 0 40px rgba(245,200,66,1)); }
+}
+
+.splash-title {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--emerald) 60%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 4s linear infinite;
+}
+@keyframes shimmerText {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.splash-sub {
+  font-size: 14px;
+  color: var(--text2);
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.splash-ornament {
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+  color: var(--gold3);
+  margin-bottom: 30px;
+  opacity: 0.6;
+  letter-spacing: 8px;
+}
+
+.splash-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.splash-input {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.splash-input:focus {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px var(--emerald-dim);
+}
+.splash-input::placeholder { color: var(--text3); }
+
+.splash-class-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+.class-btn {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border3);
+  border-radius: var(--r-sm);
+  padding: 10px 4px;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.class-btn.sel {
+  background: var(--emerald-dim);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald2) 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 16px 24px;
+  border-radius: var(--r-md);
+  width: 100%;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 30px rgba(0,193,112,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(0,193,112,0.5); }
+.btn-primary:active { transform:translateY(0); }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar {
+  padding: 16px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top:0; z-index: 50;
+  background: linear-gradient(to bottom, rgba(5,13,10,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(10px);
+}
+
+.topbar-brand {
+  display: flex; align-items: center; gap: 8px;
+}
+.topbar-icon { font-size: 22px; filter: drop-shadow(0 0 8px rgba(245,200,66,0.6)); }
+.topbar-name {
+  font-size: 17px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--emerald));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.topbar-right { display:flex; align-items:center; gap:8px; }
+
+.icon-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border3);
+  border-radius: var(--r-sm);
+  width: 38px; height: 38px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 17px;
+  transition: background 0.2s;
+  position: relative;
+}
+.icon-btn:hover { background: var(--bg-card2); }
+
+.badge-dot {
+  position:absolute; top:6px; right:6px;
+  width:7px; height:7px; border-radius:50%;
+  background: var(--rose);
+  border: 1.5px solid var(--bg-deep);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%,100%{transform:scale(1); opacity:1;}
+  50%{transform:scale(1.4); opacity:0.8;}
+}
+
+.xp-pill {
+  background: var(--gold-dim);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 6px 12px;
+  font-size: 12px; font-weight: 800;
+  color: var(--gold);
+  display:flex; align-items:center; gap:4px;
+}
+
+/* ============================================================
+   HERO BANNER
+   ============================================================ */
+.hero-banner {
+  margin: 0 16px 16px;
+  background: linear-gradient(135deg, #062e1a 0%, #0a1f10 50%, #051508 100%);
+  border-radius: var(--r-xl);
+  padding: 24px 22px;
+  border: 1px solid rgba(0,193,112,0.2);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(0,193,112,0.1);
+}
+
+.hero-pattern {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(245,200,66,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 10% 80%, rgba(0,193,112,0.12) 0%, transparent 40%);
+}
+
+.hero-mosque {
+  position:absolute; left:-8px; bottom:-12px;
+  font-size:90px; opacity:0.07;
+  transform: scaleX(-1);
+  pointer-events:none;
+}
+
+.hero-top {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  margin-bottom:16px;
+}
+.hero-greeting {
+  font-size:12px; color:var(--emerald);
+  font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:4px;
+}
+.hero-name {
+  font-size:22px; font-weight:900; line-height:1.2;
+}
+.hero-name span { color:var(--gold); }
+
+.hero-level {
+  background: var(--gold-dim);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  padding: 6px 12px;
+  text-align:center;
+  flex-shrink:0;
+}
+.hero-level-icon { font-size:20px; }
+.hero-level-name { font-size:9px; font-weight:800; color:var(--gold); letter-spacing:1px; }
+.hero-level-num { font-size:9px; color:var(--text3); }
+
+.hero-xp-section { margin-bottom:6px; }
+.hero-xp-header {
+  display:flex; justify-content:space-between;
+  font-size:11px; margin-bottom:6px;
+}
+.hero-xp-label { color:var(--text2); }
+.hero-xp-val { color:var(--gold); font-weight:700; }
+
+.xp-bar-track {
+  background: rgba(0,0,0,0.4);
+  border-radius:100px; height:8px;
+  overflow:hidden;
+  position:relative;
+}
+.xp-bar-fill {
+  height:100%; border-radius:100px;
+  background: linear-gradient(90deg, var(--emerald2) 0%, var(--emerald) 50%, var(--gold) 100%);
+  position:relative;
+  box-shadow: 0 0 12px rgba(0,193,112,0.5);
+  transition: width 1.5s cubic-bezier(0.22,1,0.36,1);
+}
+.xp-bar-fill::after {
+  content:'';
+  position:absolute; top:0; right:0; bottom:0;
+  width:30px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+  animation: shimmerBar 1.5s ease-in-out infinite;
+}
+@keyframes shimmerBar {
+  0%,100%{ right: -30px; }
+  50%{ right: 100%; }
+}
+
+.hero-stats {
+  display:flex; gap:16px; margin-top:14px;
+}
+.hero-stat {
+  display:flex; align-items:center; gap:6px;
+  font-size:12px;
+}
+.hero-stat-icon { font-size:16px; }
+.hero-stat-val { font-weight:800; color:var(--gold); }
+.hero-stat-lbl { color:var(--text3); }
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.sec-head {
+  padding: 8px 20px 10px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.sec-head-left {
+  display:flex; align-items:center; gap:8px;
+}
+.sec-head-icon { font-size:18px; }
+.sec-head-title { font-size:15px; font-weight:800; }
+.sec-head-link {
+  font-size:12px; color:var(--emerald); font-weight:700;
+  background:none; text-decoration:none;
+}
+
+/* ============================================================
+   STATION CARDS
+   ============================================================ */
+.stations-track {
+  padding: 0 16px 4px;
+  display:flex; gap:12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.stations-track::-webkit-scrollbar { display:none; }
+
+.station-card {
+  flex-shrink:0;
+  width:145px;
+  background: var(--bg-card);
+  border-radius: var(--r-lg);
+  padding: 18px 14px 16px;
+  border: 1px solid var(--border3);
+  cursor:pointer;
+  scroll-snap-align: start;
+  position:relative;
+  overflow:hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.station-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--c, #00c170), transparent);
+  opacity:0;
+  transition: opacity 0.3s;
+}
+.station-card:hover { transform:translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.5); }
+.station-card:hover::before { opacity:1; }
+
+.station-card.done {
+  border-color: rgba(0,193,112,0.3);
+  background: linear-gradient(145deg, rgba(0,193,112,0.08), var(--bg-card));
+}
+.station-card.done::before { opacity:1; --c:#00c170; }
+
+.station-card.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.station-card.bonus {
+  border-color: rgba(245,200,66,0.35);
+  background: linear-gradient(145deg, rgba(245,200,66,0.08), var(--bg-card));
+  animation: bonusPulse 2.5s ease-in-out infinite;
+}
+.station-card.bonus::before { --c:#f5c842; opacity:0.8; }
+@keyframes bonusPulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(245,200,66,0); }
+  50%      { box-shadow:0 0 0 6px rgba(245,200,66,0.1); }
+}
+
+.station-status {
+  position:absolute; top:10px; left:10px;
+  width:20px; height:20px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px;
+}
+.station-status.done-badge { background:var(--emerald); }
+.station-status.lock-badge { font-size:13px; }
+
+.station-time {
+  font-size:9px; font-weight:700; letter-spacing:1.5px;
+  color: var(--text3); text-transform:uppercase;
+  margin-bottom:10px;
+}
+.station-emoji { font-size:34px; display:block; margin-bottom:10px; }
+.station-name { font-size:13px; font-weight:800; margin-bottom:4px; line-height:1.3; }
+.station-desc { font-size:11px; color:var(--text2); line-height:1.5; margin-bottom:10px; }
+.station-xp {
+  display:inline-flex; align-items:center; gap:4px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(245,200,66,0.2);
+  border-radius:100px; padding:3px 9px;
+  font-size:11px; font-weight:800; color:var(--gold);
+}
+
+/* ============================================================
+   QUICK STATS
+   ============================================================ */
+.quick-stats {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:10px; padding:0 16px;
+}
+.qs-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border3);
+  border-radius: var(--r-md);
+  padding:14px 10px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.2s;
+}
+.qs-card:hover { transform:translateY(-3px); }
+.qs-card::after {
+  content:'';
+  position:absolute; bottom:0; left:20%; right:20%;
+  height:2px; border-radius:100px;
+  background:var(--gb, var(--emerald));
+  opacity:0.5;
+}
+.qs-emoji { font-size:20px; margin-bottom:4px; }
+.qs-val {
+  font-size:22px; font-weight:900;
+  background:linear-gradient(135deg, var(--c1, var(--gold)), var(--c2, var(--emerald)));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.qs-lbl { font-size:10px; color:var(--text3); margin-top:2px; }
+
+/* ============================================================
+   PROGRESS CIRCLE
+   ============================================================ */
+.progress-section {
+  margin: 0 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border3);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  display:flex; align-items:center; gap:20px;
+}
+
+.circle-wrap { position:relative; width:90px; height:90px; flex-shrink:0; }
+.circle-svg { width:90px; height:90px; transform:rotate(-90deg); }
+.circle-track { fill:none; stroke:rgba(255,255,255,0.05); stroke-width:7; }
+.circle-fill {
+  fill:none; stroke-width:7; stroke-linecap:round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  transition: stroke-dashoffset 2s cubic-bezier(0.22,1,0.36,1);
+}
+.circle-center {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.circle-pct { font-size:18px; font-weight:900; color:var(--gold); }
+.circle-done { font-size:9px; color:var(--text3); }
+
+.progress-info { flex:1; }
+.progress-title { font-size:14px; font-weight:800; margin-bottom:4px; }
+.progress-sub { font-size:12px; color:var(--text2); line-height:1.6; margin-bottom:12px; }
+.progress-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.progress-pill {
+  font-size:10px; font-weight:700;
+  padding:3px 10px; border-radius:100px;
+  border: 1px solid;
+}
+.pill-done { background:var(--emerald-dim); border-color:rgba(0,193,112,0.3); color:var(--emerald); }
+.pill-pending { background:rgba(245,200,66,0.08); border-color:rgba(245,200,66,0.2); color:var(--gold2); }
+.pill-locked { background:rgba(255,255,255,0.03); border-color:rgba(255,255,255,0.08); color:var(--text3); }
+
+/* ============================================================
+   TEAM SECTION
+   ============================================================ */
+.team-card {
+  margin:0 16px;
+  background: linear-gradient(145deg, #0d1435 0%, #080c20 100%);
+  border-radius: var(--r-lg);
+  padding:20px;
+  border:1px solid rgba(139,92,246,0.2);
+  position:relative; overflow:hidden;
+}
+.team-card::before {
+  content:'';
+  position:absolute; top:-30%; right:-20%;
+  width:200px; height:200px;
+  background:radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.team-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px;
+}
+.team-info { display:flex; align-items:center; gap:10px; }
+.team-badge {
+  width:42px; height:42px; border-radius:12px;
+  background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(139,92,246,0.1));
+  border:1px solid rgba(139,92,246,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.team-name { font-size:15px; font-weight:800; }
+.team-class { font-size:11px; color:var(--text3); }
+.team-rank-pill {
+  background:linear-gradient(135deg, rgba(139,92,246,0.3), rgba(109,40,217,0.2));
+  border:1px solid rgba(139,92,246,0.35);
+  border-radius:100px; padding:5px 12px;
+  font-size:12px; font-weight:800; color:#a78bfa;
+}
+
+.team-members-row {
+  display:flex; align-items:center; gap:6px;
+  margin-bottom:14px;
+}
+.member-avatar {
+  width:38px; height:38px; border-radius:50%;
+  border:2px solid var(--bg-deep);
+  background: var(--bg-card2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  position:relative;
+}
+.member-avatar.online::after {
+  content:'';
+  position:absolute; bottom:1px; right:1px;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--emerald);
+  border:1.5px solid var(--bg-deep);
+}
+.invite-avatar {
+  width:38px; height:38px; border-radius:50%;
+  border:2px dashed rgba(139,92,246,0.4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  color:rgba(139,92,246,0.6);
+  background:rgba(139,92,246,0.06);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.invite-avatar:hover { border-color:rgba(139,92,246,0.8); color:#a78bfa; }
+
+.team-xp-section {}
+.team-xp-header {
+  display:flex; justify-content:space-between;
+  font-size:11px; margin-bottom:6px;
+}
+.team-xp-label { color:var(--text2); }
+.team-xp-val { color:#a78bfa; font-weight:700; }
+
+.team-bar-track {
+  background:rgba(0,0,0,0.4); border-radius:100px; height:7px; overflow:hidden;
+}
+.team-bar-fill {
+  height:100%; border-radius:100px;
+  background:linear-gradient(90deg, #6d28d9, #a78bfa);
+  box-shadow:0 0 12px rgba(139,92,246,0.4);
+  width:74%;
+}
+
+.team-actions {
+  display:flex; gap:10px; margin-top:14px;
+}
+.team-btn {
+  flex:1; padding:10px;
+  background:rgba(139,92,246,0.12);
+  border:1px solid rgba(139,92,246,0.25);
+  border-radius:var(--r-sm);
+  font-size:12px; font-weight:700; color:#a78bfa;
+  transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.team-btn:hover { background:rgba(139,92,246,0.2); }
+.team-btn-primary {
+  background:linear-gradient(135deg, rgba(139,92,246,0.35), rgba(109,40,217,0.25));
+}
+
+/* ============================================================
+   LEADERBOARD
+   ============================================================ */
+.leaderboard { padding:0 16px; display:flex; flex-direction:column; gap:8px; }
+
+.lb-card {
+  background:var(--bg-card);
+  border:1px solid var(--border3);
+  border-radius:var(--r-md);
+  padding:12px 14px;
+  display:flex; align-items:center; gap:12px;
+  transition:transform 0.2s, box-shadow 0.2s;
+  cursor:pointer;
+}
+.lb-card:hover { transform:translateX(-4px); box-shadow:0 4px 20px rgba(0,0,0,0.4); }
+
+.lb-card.rank-1 {
+  background:linear-gradient(135deg, rgba(245,200,66,0.12), var(--bg-card));
+  border-color:rgba(245,200,66,0.3);
+}
+.lb-card.rank-2 {
+  background:linear-gradient(135deg, rgba(192,192,192,0.08), var(--bg-card));
+  border-color:rgba(192,192,192,0.2);
+}
+.lb-card.rank-3 {
+  background:linear-gradient(135deg, rgba(200,121,65,0.1), var(--bg-card));
+  border-color:rgba(200,121,65,0.25);
+}
+.lb-card.me {
+  border-color:rgba(0,193,112,0.3);
+  background:linear-gradient(135deg, rgba(0,193,112,0.06), var(--bg-card));
+}
+
+.lb-rank { font-size:20px; width:32px; text-align:center; flex-shrink:0; }
+.lb-num { font-size:14px; font-weight:900; color:var(--text3); }
+.lb-avatar-wrap { position:relative; flex-shrink:0; }
+.lb-avatar {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  background:var(--bg-card2);
+  border:2px solid var(--border3);
+}
+.lb-streak {
+  position:absolute; bottom:-3px; right:-3px;
+  background:var(--rose); border:1.5px solid var(--bg-deep);
+  border-radius:100px; font-size:8px; font-weight:800;
+  padding:1px 4px; color:white; white-space:nowrap;
+}
+
+.lb-info { flex:1; min-width:0; }
+.lb-name { font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lb-meta { font-size:10px; color:var(--text3); }
+.lb-xp-wrap { text-align:left; flex-shrink:0; }
+.lb-xp { font-size:14px; font-weight:900; color:var(--gold); }
+.lb-xp-lbl { font-size:9px; color:var(--text3); }
+
+/* ============================================================
+   SURPRISE CARD
+   ============================================================ */
+.surprise-card {
+  margin:0 16px;
+  background:linear-gradient(135deg, rgba(20,184,166,0.12) 0%, rgba(20,184,166,0.04) 100%);
+  border:1px solid rgba(20,184,166,0.25);
+  border-radius:var(--r-lg);
+  padding:18px;
+  display:flex; align-items:center; gap:14px;
+  position:relative; overflow:hidden;
+}
+.surprise-card::before {
+  content:'';
+  position:absolute; top:-40%; left:-20%;
+  width:120px; height:120px;
+  background:radial-gradient(circle, rgba(20,184,166,0.15) 0%, transparent 70%);
+}
+.surprise-icon { font-size:42px; flex-shrink:0; }
+.surprise-body { flex:1; }
+.surprise-tag {
+  font-size:9px; font-weight:800; letter-spacing:2px;
+  color:var(--teal); text-transform:uppercase; margin-bottom:4px;
+}
+.surprise-text { font-size:12px; line-height:1.7; color:var(--text2); }
+.surprise-text strong { color:var(--text); font-weight:700; }
+.surprise-share-btn {
+  flex-shrink:0;
+  background:var(--teal);
+  color:white; font-size:11px; font-weight:800;
+  padding:8px 14px; border-radius:100px;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.surprise-share-btn:hover { transform:scale(1.05); box-shadow:0 4px 16px rgba(20,184,166,0.4); }
+
+/* ============================================================
+   BADGES SECTION
+   ============================================================ */
+.badges-grid {
+  padding:0 16px;
+  display:grid; grid-template-columns:repeat(5,1fr);
+  gap:10px;
+}
+.badge-item {
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  cursor:pointer;
+}
+.badge-circle {
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px;
+  position:relative;
+  transition:transform 0.2s;
+}
+.badge-circle:hover { transform:scale(1.1); }
+.badge-circle.earned {
+  background:linear-gradient(135deg, rgba(245,200,66,0.2), rgba(245,200,66,0.05));
+  border:2px solid rgba(245,200,66,0.4);
+  box-shadow:0 0 16px rgba(245,200,66,0.2);
+}
+.badge-circle.locked-badge {
+  background:rgba(255,255,255,0.03);
+  border:2px solid rgba(255,255,255,0.06);
+  filter:grayscale(1) opacity(0.4);
+}
+.badge-lbl { font-size:9px; font-weight:700; color:var(--text3); text-align:center; line-height:1.3; }
+.badge-lbl.earned-lbl { color:var(--gold2); }
+
+/* ============================================================
+   BOTTOM NAVIGATION
+   ============================================================ */
+.bottom-nav {
+  position:sticky; bottom:0; z-index:50;
+  background:linear-gradient(to top, rgba(5,13,10,0.98) 0%, rgba(5,13,10,0.9) 100%);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--border3);
+  padding:8px 16px 20px;
+  display:flex; justify-content:space-around;
+}
+
+.nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  cursor:pointer; padding:8px 14px;
+  border-radius:var(--r-md);
+  transition:background 0.2s;
+  border:none; background:none;
+  position:relative;
+}
+.nav-item.active { background:var(--emerald-dim); }
+.nav-icon { font-size:22px; transition:transform 0.2s; }
+.nav-item:hover .nav-icon { transform:translateY(-2px); }
+.nav-label { font-size:10px; color:var(--text3); font-weight:600; transition:color 0.2s; }
+.nav-item.active .nav-label { color:var(--emerald); font-weight:800; }
+.nav-notif {
+  position:absolute; top:4px; right:12px;
+  width:6px; height:6px; border-radius:50%;
+  background:var(--rose); border:1.5px solid var(--bg-deep);
+}
+
+/* ============================================================
+   MODAL SYSTEM
+   ============================================================ */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:200;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(6px);
+  align-items:flex-end; justify-content:center;
+}
+.modal-overlay.open { display:flex; }
+
+.modal-sheet {
+  background:var(--bg-card);
+  border-radius:var(--r-2xl) var(--r-2xl) 0 0;
+  border:1px solid var(--border3);
+  border-bottom:none;
+  width:100%; max-width:430px;
+  padding:28px 24px 40px;
+  animation:sheetUp 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+}
+@keyframes sheetUp {
+  from { transform:translateY(100%); opacity:0; }
+  to   { transform:none; opacity:1; }
+}
+
+.sheet-handle {
+  width:40px; height:4px; border-radius:100px;
+  background:rgba(255,255,255,0.1);
+  margin:0 auto 24px;
+}
+
+.sheet-close {
+  position:absolute; top:24px; left:24px;
+  background:var(--bg-card2);
+  border:1px solid var(--border3);
+  border-radius:50%; width:32px; height:32px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; color:var(--text2);
+  transition:all 0.2s;
+}
+.sheet-close:hover { background:rgba(255,255,255,0.08); color:var(--text); }
+
+.sheet-emoji {
+  font-size:56px; text-align:center; display:block;
+  margin-bottom:14px;
+  animation:bounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes bounceIn { from{transform:scale(0.5);opacity:0} to{transform:scale(1);opacity:1} }
+
+.sheet-title { font-size:22px; font-weight:900; text-align:center; margin-bottom:6px; }
+.sheet-sub {
+  font-size:13px; color:var(--text2); text-align:center;
+  line-height:1.8; margin-bottom:20px;
+  padding:0 8px;
+}
+
+.sheet-xp-card {
+  background:linear-gradient(135deg, rgba(245,200,66,0.1), rgba(0,193,112,0.08));
+  border:1px solid rgba(245,200,66,0.2);
+  border-radius:var(--r-md); padding:16px;
+  text-align:center; margin-bottom:20px;
+}
+.sheet-xp-val { font-size:32px; font-weight:900; color:var(--gold); }
+.sheet-xp-lbl { font-size:12px; color:var(--text3); }
+
+.sheet-task-input {
+  background:var(--bg-card2);
+  border:1.5px solid var(--border3);
+  border-radius:var(--r-md);
+  padding:14px 16px;
+  color:var(--text); font-size:14px;
+  width:100%; margin-bottom:16px;
+  resize:none; height:80px;
+  transition:border-color 0.3s, box-shadow 0.3s;
+}
+.sheet-task-input:focus {
+  border-color:var(--emerald);
+  box-shadow:0 0 0 3px var(--emerald-dim);
+  outline:none;
+}
+
+.btn-complete {
+  width:100%; padding:16px;
+  background:linear-gradient(135deg, var(--emerald) 0%, var(--emerald2) 100%);
+  color:white; font-size:16px; font-weight:800;
+  border-radius:var(--r-md);
+  box-shadow:0 8px 30px rgba(0,193,112,0.4);
+  transition:transform 0.2s, box-shadow 0.2s;
+  position:relative; overflow:hidden;
+}
+.btn-complete::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+}
+.btn-complete:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(0,193,112,0.5); }
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast {
+  position:fixed; top:80px; left:50%; transform:translateX(-50%) translateY(-20px);
+  background:linear-gradient(135deg, var(--emerald2), var(--emerald));
+  color:white; font-size:13px; font-weight:700;
+  padding:12px 20px; border-radius:100px;
+  white-space:nowrap; z-index:300;
+  box-shadow:0 8px 30px rgba(0,193,112,0.5);
+  opacity:0; pointer-events:none;
+  transition:opacity 0.3s, transform 0.3s;
+  max-width:90vw;
+  text-align:center;
+}
+.toast.show {
+  opacity:1; transform:translateX(-50%) translateY(0);
+}
+.toast.gold {
+  background:linear-gradient(135deg, var(--gold3), var(--gold));
+  box-shadow:0 8px 30px rgba(245,200,66,0.5);
+}
+
+/* ============================================================
+   SPACERS + UTILITIES
+   ============================================================ */
+.h8 { height:8px; }
+.h12 { height:12px; }
+.h16 { height:16px; }
+.h20 { height:20px; }
+.h80 { height:80px; } /* nav clearance */
+
+.scroll-body {
+  flex:1; overflow-y:auto;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.scroll-body::-webkit-scrollbar { display:none; }
+
+/* ============================================================
+   ADMIN DASHBOARD SCREEN
+   ============================================================ */
+.dash-grid {
+  padding:0 16px;
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.dash-card {
+  background:var(--bg-card);
+  border:1px solid var(--border3);
+  border-radius:var(--r-md);
+  padding:16px;
+}
+.dash-card.full { grid-column:span 2; }
+.dash-card-title { font-size:10px; font-weight:800; letter-spacing:1px; color:var(--text3); text-transform:uppercase; margin-bottom:10px; }
+.dash-big-num { font-size:30px; font-weight:900; }
+.dash-sub { font-size:11px; color:var(--text2); }
+.dash-trend { font-size:11px; font-weight:700; }
+.dash-trend.up { color:var(--emerald); }
+
+/* bar chart */
+.bar-chart { display:flex; align-items:flex-end; gap:6px; height:60px; margin-top:8px; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.bar {
+  width:100%; border-radius:4px 4px 0 0;
+  background:linear-gradient(to top, var(--emerald2), var(--emerald));
+  transition:height 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.bar-lbl { font-size:8px; color:var(--text3); }
+
+/* class ranking */
+.class-rank-list { display:flex; flex-direction:column; gap:8px; }
+.class-rank-item { display:flex; align-items:center; gap:8px; }
+.cr-rank { font-size:11px; font-weight:800; color:var(--text3); width:16px; text-align:center; }
+.cr-bar-wrap { flex:1; background:rgba(255,255,255,0.04); border-radius:100px; height:6px; }
+.cr-bar { height:100%; border-radius:100px; }
+.cr-name { font-size:11px; color:var(--text2); width:50px; text-align:left; }
+.cr-pct { font-size:11px; font-weight:800; }
+
+/* ============================================================
+   PROFILE SCREEN
+   ============================================================ */
+.profile-hero {
+  margin:0 16px 16px;
+  background:var(--bg-card);
+  border:1px solid var(--border3);
+  border-radius:var(--r-lg);
+  padding:24px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.profile-avatar {
+  width:80px; height:80px; border-radius:50%;
+  background:linear-gradient(135deg, var(--emerald), var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  font-size:36px; margin:0 auto 12px;
+  box-shadow:0 0 0 4px rgba(0,193,112,0.2);
+}
+.profile-name { font-size:20px; font-weight:900; margin-bottom:2px; }
+.profile-class { font-size:12px; color:var(--text3); margin-bottom:16px; }
+.profile-level-row {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--gold-dim); border:1px solid var(--border2);
+  border-radius:100px; padding:6px 16px;
+  font-size:13px; font-weight:800; color:var(--gold);
+}
+
+/* ============================================================
+   ANIMATIONS UTILITY
+   ============================================================ */
+.fade-in { animation:fadeInUp 0.5s ease forwards; }
+.fade-in-d1 { animation-delay:0.1s; opacity:0; }
+.fade-in-d2 { animation-delay:0.2s; opacity:0; }
+.fade-in-d3 { animation-delay:0.3s; opacity:0; }
+.fade-in-d4 { animation-delay:0.4s; opacity:0; }
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 380px) {
+  .splash-title { font-size:32px; }
+  .station-card { width:130px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated canvas background -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     STATION SHEET MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="stationModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" onclick="closeModal()">✕</button>
+    <span class="sheet-emoji" id="sheetEmoji">🌅</span>
+    <div class="sheet-title" id="sheetTitle">محطة الصباح</div>
+    <div class="sheet-sub" id="sheetSub">اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور</div>
+    <div class="sheet-xp-card">
+      <div class="sheet-xp-val" id="sheetXP">+15 XP</div>
+      <div class="sheet-xp-lbl">نقاط ستُضاف فور إتمام المحطة</div>
+    </div>
+    <textarea class="sheet-task-input" id="sheetInput" placeholder="اكتب إجابتك أو تأملك هنا... ✍️"></textarea>
+    <button class="btn-complete" onclick="completeStation()">✅ أتممت المحطة — احسب نقاطي!</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     INVITE MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="inviteModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" onclick="closeInvite()">✕</button>
+    <span class="sheet-emoji">🔗</span>
+    <div class="sheet-title">ادعُ زملاءك!</div>
+    <div class="sheet-sub">شارك رابط الدعوة الخاص بك لإضافة أعضاء جدد لفريقك. كل عضو جديد = +50 XP لك!</div>
+    <div style="background:var(--bg-card2);border:1px dashed rgba(0,193,112,0.3);border-radius:var(--r-md);padding:14px;margin-bottom:16px;text-align:center;">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:6px;">رابط دعوتك الخاص</div>
+      <div style="font-size:14px;font-weight:800;color:var(--emerald);letter-spacing:1px;">ramadan.app/invite/AHM-2025</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <button onclick="showToast('📋 تم نسخ الرابط!')" style="padding:12px;background:var(--emerald-dim);border:1px solid rgba(0,193,112,0.3);border-radius:var(--r-sm);color:var(--emerald);font-size:13px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;">📋 نسخ</button>
+      <button onclick="showToast('📤 تم مشاركة الرابط!')" style="padding:12px;background:var(--gold-dim);border:1px solid rgba(245,200,66,0.3);border-radius:var(--r-sm);color:var(--gold);font-size:13px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;">📤 مشاركة</button>
+    </div>
+    <button class="btn-complete" onclick="closeInvite()">رائع، فهمت! 🎉</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN APP
+     ============================================================ -->
+<div class="app-shell">
+
+  <!-- ========== SCREEN: SPLASH / ONBOARDING ========== -->
+  <div class="screen active" id="splashScreen">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;">
+      <div class="splash-lantern">🪔</div>
+      <div class="splash-moon">🌙</div>
+      <h1 class="splash-title">رمضانيات</h1>
+      <p class="splash-sub">المبادرة المدرسية الرمضانية</p>
+      <div style="background:rgba(0,193,112,0.07);border:1px solid rgba(0,193,112,0.2);border-radius:16px;padding:16px 20px;margin-bottom:20px;text-align:center;line-height:2.2;">
+        <div style="font-size:16px;font-weight:900;color:var(--gold);margin-bottom:2px;">🏫 مجمّع السحن التعليمي</div>
+        <div style="font-size:12px;color:var(--text2);">المديرة: <span style="color:var(--emerald);font-weight:800;">هله النفيعي</span></div>
+        <div style="font-size:12px;color:var(--text2);">المعلمة: <span style="color:var(--emerald);font-weight:800;">نوره المالكي</span></div>
+      </div>
+      <div class="splash-ornament">✦ ❖ ✦</div>
+
+      <div class="splash-form">
+        <input class="splash-input" type="text" placeholder="اسمك الكامل..." id="studentName" />
+        <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">اختر صفك</div>
+        <div class="splash-class-grid" id="classGrid">
+          <button class="class-btn" onclick="selectClass(this)">1/م</button>
+          <button class="class-btn" onclick="selectClass(this)">2/م</button>
+          <button class="class-btn" onclick="selectClass(this)">3/م</button>
+          <button class="class-btn" onclick="selectClass(this)">1/ث</button>
+          <button class="class-btn" onclick="selectClass(this)">2/ث</button>
+          <button class="class-btn" onclick="selectClass(this)">3/ث</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="enterApp()">🌙 ابدأ رحلة رمضان</button>
+
+      <p style="font-size:11px;color:var(--text3);margin-top:16px;text-align:center;line-height:1.7;">
+        بالانضمام توافق على مشاركة نقاطك مع معلمك والفريق
+      </p>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: HOME ========== -->
+  <div class="screen" id="homeScreen">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-icon">🪔</span>
+        <span class="topbar-name">رمضانيات</span>
+      </div>
+      <div class="topbar-right">
+        <div class="xp-pill">⚡ <span id="totalXPDisplay">680</span> XP</div>
+        <button class="icon-btn" onclick="showToast('🔔 لديك إشعاران جديدان!')">
+          🔔 <span class="badge-dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-body">
+
+      <!-- Hero Banner -->
+      <div class="hero-banner fade-in fade-in-d1">
+        <div class="hero-pattern"></div>
+        <div class="hero-mosque">🕌</div>
+        <div class="hero-top">
+          <div>
+            <div class="hero-greeting">🏫 مجمّع السحن • رمضان 1446</div>
+            <div class="hero-name">أهلاً <span id="heroName">الطالب</span> 👋</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:4px;">استمر في التألق — أنت في المسار الصحيح!</div>
+          </div>
+          <div class="hero-level">
+            <div class="hero-level-icon">🌙</div>
+            <div class="hero-level-name">نجم رمضان</div>
+            <div class="hero-level-num">المستوى 3</div>
+          </div>
+        </div>
+
+        <div class="hero-xp-section">
+          <div class="hero-xp-header">
+            <span class="hero-xp-label">التقدم نحو المستوى 4</span>
+            <span class="hero-xp-val">680 / 1000 XP</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="mainXPBar" style="width:68%"></div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-icon">🔥</span>
+            <span class="hero-stat-val">12</span>
+            <span class="hero-stat-lbl">يوماً متواصلاً</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-icon">🏆</span>
+            <span class="hero-stat-val">#3</span>
+            <span class="hero-stat-lbl">في الفصل</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-icon">⭐</span>
+            <span class="hero-stat-val">8</span>
+            <span class="hero-stat-lbl">نجوم رمضان</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="h16"></div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats fade-in fade-in-d2">
+        <div class="qs-card" style="--c1:var(--emerald);--c2:var(--teal);--gb:var(--emerald)">
+          <div class="qs-emoji">📍</div>
+          <div class="qs-val" style="--c1:var(--emerald);--c2:var(--teal)">3/5</div>
+          <div class="qs-lbl">محطات اليوم</div>
+        </div>
+        <div class="qs-card" style="--c1:var(--gold);--c2:var(--copper);--gb:var(--gold)">
+          <div class="qs-emoji">⚡</div>
+          <div class="qs-val" style="--c1:var(--gold);--c2:var(--copper)">+45</div>
+          <div class="qs-lbl">XP اليوم</div>
+        </div>
+        <div class="qs-card" style="--c1:var(--violet);--c2:var(--sapphire);--gb:var(--violet)">
+          <div class="qs-emoji">👥</div>
+          <div class="qs-val" style="--c1:var(--violet);--c2:var(--sapphire)">#2</div>
+          <div class="qs-lbl">ترتيب الفريق</div>
+        </div>
+      </div>
+
+      <div class="h20"></div>
+
+      <!-- Daily Stations -->
+      <div class="sec-head fade-in fade-in-d2">
+        <div class="sec-head-left">
+          <span class="sec-head-icon">📍</span>
+          <span class="sec-head-title">محطات اليوم</span>
+        </div>
+        <span class="sec-head-link" onclick="showToast('📅 جدول المحطات الأسبوعي قريباً!')">عرض الكل</span>
+      </div>
+
+      <div class="stations-track fade-in fade-in-d3">
+
+        <!-- Station 1: Done -->
+        <div class="station-card done" onclick="openStation('🌅','محطة الصباح','قُل ذكر الصباح: «اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور». كيف تنوي أن يكون يومك اليوم؟',5,'morning')">
+          <div class="station-status done-badge">✓</div>
+          <div class="station-time">5:00 ص</div>
+          <span class="station-emoji">🌅</span>
+          <div class="station-name">محطة الصباح</div>
+          <div class="station-desc">ذكر وتحديد النية</div>
+          <div class="station-xp">✓ +5 XP</div>
+        </div>
+
+        <!-- Station 2: Done -->
+        <div class="station-card done" onclick="openStation('🏫','محطة المدرسة','سؤال تفكير نقدي: لماذا يُركّز الإسلام على العطاء والزكاة في رمضان؟ اكتب فقرة تعبّر عن رأيك.',20,'school')">
+          <div class="station-status done-badge">✓</div>
+          <div class="station-time">8:00 ص</div>
+          <span class="station-emoji">🏫</span>
+          <div class="station-name">محطة المدرسة</div>
+          <div class="station-desc">تفكير نقدي</div>
+          <div class="station-xp">✓ +20 XP</div>
+        </div>
+
+        <!-- Station 3: Active -->
+        <div class="station-card" onclick="openStation('🌇','قبيل الإفطار','اقرأ دعاء الإفطار: «اللهم لك صمت وعلى رزقك أفطرت وعليك توكلت وبك آمنت». ما الشيء الذي تشكر الله عليه اليوم؟',15,'iftar')">
+          <div class="station-time">4:30 م</div>
+          <span class="station-emoji">🌇</span>
+          <div class="station-name">قبيل الإفطار</div>
+          <div class="station-desc">عدّاد + دعاء</div>
+          <div class="station-xp">+15 XP</div>
+        </div>
+
+        <!-- Station 4: Locked -->
+        <div class="station-card locked">
+          <div class="station-status lock-badge">🔒</div>
+          <div class="station-time">9:00 م</div>
+          <span class="station-emoji">🌙</span>
+          <div class="station-name">بعد التراويح</div>
+          <div class="station-desc">تأمل + قصة</div>
+          <div class="station-xp">+20 XP</div>
+        </div>
+
+        <!-- Station 5: Locked -->
+        <div class="station-card locked">
+          <div class="station-status lock-badge">🔒</div>
+          <div class="station-time">11:00 م</div>
+          <span class="station-emoji">⭐</span>
+          <div class="station-name">المراجعة الليلية</div>
+          <div class="station-desc">تقييم اليوم</div>
+          <div class="station-xp">+10 XP</div>
+        </div>
+
+        <!-- Bonus Station -->
+        <div class="station-card bonus" onclick="openStation('🎁','المحطة السرية 🔥','وجدتها! سؤال الكنز الخاص: ما هو أعظم درس تعلّمته منذ بدء رمضان هذا العام؟ اكتب إجابة من سطرين على الأقل.',40,'bonus')">
+          <div class="station-time">⚡ مفاجأة</div>
+          <span class="station-emoji">🎁</span>
+          <div class="station-name">المحطة السرية!</div>
+          <div class="station-desc">نقاط مضاعفة 🔥</div>
+          <div class="station-xp" style="background:var(--gold-dim);border-color:rgba(245,200,66,0.3);color:var(--gold)">+40 XP 🎯</div>
+        </div>
+
+      </div>
+
+      <div class="h16"></div>
+
+      <!-- Progress Circle -->
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-head-icon">🎯</span>
+          <span class="sec-head-title">تقدم اليوم</span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 36 36">
+            <circle class="circle-track" cx="18" cy="18" r="15"/>
+            <circle class="circle-fill" cx="18" cy="18" r="15" id="circleArc"
+              stroke="url(#circleGrad)" stroke-dashoffset="69"/>
+            <defs>
+              <linearGradient id="circleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00c170"/>
+                <stop offset="100%" style="stop-color:#f5c842"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="circle-center">
+            <div class="circle-pct">63%</div>
+            <div class="circle-done">مكتمل</div>
+          </div>
+        </div>
+
+        <div class="progress-info">
+          <div class="progress-title">أتممت 3 من 5 محطات</div>
+          <div class="progress-sub">محطتان متبقيتان — واصل الإنجاز!</div>
+          <div class="progress-pills">
+            <span class="progress-pill pill-done">🌅 الصباح</span>
+            <span class="progress-pill pill-done">🏫 المدرسة</span>
+            <span class="progress-pill pill-pending">🌇 الإفطار</span>
+            <span class="progress-pill pill-locked">🌙 التراويح</span>
+            <span class="progress-pill pill-locked">⭐ الليل</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="h16"></div>
+
+      <!-- Daily Surprise -->
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-head-icon">✨</span>
+          <span class="sec-head-title">مفاجأة اليوم</span>
+        </div>
+      </div>
+
+      <div class="surprise-card">
+        <div class="surprise-icon">📖</div>
+        <div class="surprise-body">
+          <div class="surprise-tag">حديث نبوي شريف</div>
+          <div class="surprise-text"><strong>«من صام رمضان إيماناً واحتساباً</strong> غُفر له ما تقدم من ذنبه»</div>
+        </div>
+        <button class="surprise-share-btn" onclick="shareContent()">📤 شارك</button>
+      </div>
+
+      <div class="h16"></div>
+
+      <!-- Team Section -->
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-head-icon">👥</span>
+          <span class="sec-head-title">فريقي</span>
+        </div>
+        <span class="sec-head-link" onclick="switchTab('teams')">تفاصيل</span>
+      </div>
+
+      <div class="team-card">
+        <div class="team-header">
+          <div class="team-info">
+            <div class="team-badge">⚡</div>
+            <div>
+              <div class="team-name">فريق البرق</div>
+              <div class="team-class"></div>
+            </div>
+          </div>
+          <div class="team-rank-pill">#2 الفصل</div>
+        </div>
+
+        <div class="team-members-row">
+          <div class="member-avatar online">👦</div>
+          <div class="member-avatar online">👧</div>
+          <div class="member-avatar">🧑</div>
+          <div class="member-avatar online">👩</div>
+          <div class="invite-avatar" onclick="openInvite()">+</div>
+        </div>
+
+        <div class="team-xp-section">
+          <div class="team-xp-header">
+            <span class="team-xp-label">XP الفريق المشترك</span>
+            <span class="team-xp-val">2,840 / 4,000</span>
+          </div>
+          <div class="team-bar-track">
+            <div class="team-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="team-actions">
+          <button class="team-btn" onclick="openInvite()">🔗 دعوة زميل</button>
+          <div class="team-btn team-btn-primary" style="cursor:default;opacity:0.5;font-family:'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;color:#a78bfa;">💬 دردشة الفريق <span style="font-size:9px;background:rgba(139,92,246,0.15);border-radius:100px;padding:2px 6px;border:1px solid rgba(139,92,246,0.2);">قريباً</span></div>
+        </div>
+      </div>
+
+      <div class="h16"></div>
+
+
+      <!-- Badges -->
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-head-icon">🏅</span>
+          <span class="sec-head-title">إنجازاتي</span>
+        </div>
+        <span class="sec-head-link" onclick="switchTab('profile')">عرض الكل</span>
+      </div>
+
+      <div class="badges-grid">
+        <div class="badge-item" onclick="showToast('🌅 بطل الفجر - أتممت صلاة الفجر 7 أيام!')">
+          <div class="badge-circle earned">🌅</div>
+          <div class="badge-lbl earned-lbl">بطل الفجر</div>
+        </div>
+        <div class="badge-item" onclick="showToast('🔥 سلسلة لا تُكسر - 10 أيام متواصلة!')">
+          <div class="badge-circle earned">🔥</div>
+          <div class="badge-lbl earned-lbl">سلسلة ملتهبة</div>
+        </div>
+        <div class="badge-item" onclick="showToast('📖 قارئ القرآن - أتممت جزءاً كاملاً!')">
+          <div class="badge-circle earned">📖</div>
+          <div class="badge-lbl earned-lbl">قارئ القرآن</div>
+        </div>
+        <div class="badge-item" onclick="showToast('🔒 أكمل 5 محطات في يوم واحد لفتح هذا الإنجاز!')">
+          <div class="badge-circle locked-badge">⚡</div>
+          <div class="badge-lbl">محطة الصاعق</div>
+        </div>
+        <div class="badge-item" onclick="showToast('🔒 ادعُ 3 زملاء لفريقك لفتح هذا الإنجاز!')">
+          <div class="badge-circle locked-badge">👑</div>
+          <div class="badge-lbl">قائد الفريق</div>
+        </div>
+      </div>
+
+      <div class="h80"></div>
+    </div><!-- end scroll-body -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">الرئيسية</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('stations')">
+        <span class="nav-icon">📍</span>
+        <span class="nav-label">المحطات</span>
+        <span class="nav-notif"></span>
+      </button>
+      <button class="nav-item" onclick="switchTab('teams')">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">الفرق</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('leaderboard')">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">الترتيب</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('profile')">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">حسابي</span>
+      </button>
+    </div>
+
+  </div><!-- end homeScreen -->
+
+  <!-- ========== SCREEN: STATIONS ========== -->
+  <div class="screen" id="stationsScreen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-icon">📍</span>
+        <span class="topbar-name">المحطات</span>
+      </div>
+      <div class="topbar-right">
+        <div class="xp-pill">⚡ <span>680</span> XP</div>
+      </div>
+    </div>
+
+    <div class="scroll-body" style="padding:0 16px;">
+
+      <!-- Day progress card -->
+      <div style="background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-lg);padding:20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;">
+        <div class="circle-wrap" style="width:70px;height:70px;">
+          <svg class="circle-svg" viewBox="0 0 36 36" style="width:70px;height:70px;">
+            <circle class="circle-track" cx="18" cy="18" r="15"/>
+            <circle class="circle-fill" cx="18" cy="18" r="15"
+              stroke="url(#circleGrad2)" stroke-dashoffset="83"/>
+            <defs>
+              <linearGradient id="circleGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00c170"/>
+                <stop offset="100%" style="stop-color:#f5c842"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="circle-center">
+            <div style="font-size:15px;font-weight:900;color:var(--gold)">63%</div>
+            <div style="font-size:8px;color:var(--text3)">اليوم</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:4px;">اليوم الثاني عشر</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">3 محطات مكتملة • محطتان متبقيتان</div>
+          <div style="font-size:12px;color:var(--gold);font-weight:700;">+45 XP حتى الآن اليوم</div>
+        </div>
+      </div>
+
+      <!-- All stations list style -->
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:80px;">
+
+        <!-- Station rows -->
+        <div onclick="openStation('🌅','محطة الصباح','قُل ذكر الصباح ونوّ ليومك',5,'morning')" style="background:linear-gradient(135deg,rgba(0,193,112,0.08),var(--bg-card));border:1px solid rgba(0,193,112,0.25);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='translateX(-4px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:34px">🌅</span>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:2px;">محطة الصباح</div>
+            <div style="font-size:11px;color:var(--text2);">ذكر وتحديد النية • 5:00 ص</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="background:var(--emerald);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;margin:0 auto 4px;">✓</div>
+            <div style="font-size:10px;color:var(--emerald);font-weight:700;">+5 XP</div>
+          </div>
+        </div>
+
+        <div onclick="openStation('🏫','محطة المدرسة','سؤال تفكير نقدي رمضاني',20,'school')" style="background:linear-gradient(135deg,rgba(0,193,112,0.08),var(--bg-card));border:1px solid rgba(0,193,112,0.25);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='translateX(-4px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:34px">🏫</span>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:2px;">محطة المدرسة</div>
+            <div style="font-size:11px;color:var(--text2);">تفكير نقدي • 8:00 ص</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="background:var(--emerald);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;margin:0 auto 4px;">✓</div>
+            <div style="font-size:10px;color:var(--emerald);font-weight:700;">+20 XP</div>
+          </div>
+        </div>
+
+        <div onclick="openStation('🌇','قبيل الإفطار','دعاء الإفطار + شكر اليوم',15,'iftar')" style="background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform 0.2s;animation:bonusPulse 2s ease-in-out infinite;" onmouseover="this.style.transform='translateX(-4px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:34px">🌇</span>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:2px;">قبيل الإفطار</div>
+            <div style="font-size:11px;color:var(--text2);">عداد + دعاء • 4:30 م</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="background:var(--gold-dim);border:1px solid var(--border2);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;margin:0 auto 4px;">🎯</div>
+            <div style="font-size:10px;color:var(--gold);font-weight:700;">+15 XP</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border3);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:14px;opacity:0.4;">
+          <span style="font-size:34px">🌙</span>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:2px;">بعد التراويح</div>
+            <div style="font-size:11px;color:var(--text2);">تأمل + قصة • 9:00 م</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;margin-bottom:4px;">🔒</div>
+            <div style="font-size:10px;color:var(--text3);font-weight:700;">+20 XP</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border3);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:14px;opacity:0.4;">
+          <span style="font-size:34px">⭐</span>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:2px;">المراجعة الليلية</div>
+            <div style="font-size:11px;color:var(--text2);">تقييم اليوم • 11:00 م</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;margin-bottom:4px;">🔒</div>
+            <div style="font-size:10px;color:var(--text3);font-weight:700;">+10 XP</div>
+          </div>
+        </div>
+
+        <div onclick="openStation('🎁','المحطة السرية 🔥','ما هو أعظم درس تعلّمته في رمضان هذا العام؟',40,'bonus')" style="background:linear-gradient(135deg,rgba(245,200,66,0.1),var(--bg-card));border:1px solid rgba(245,200,66,0.3);border-radius:var(--r-lg);padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform 0.2s;animation:bonusPulse 2s ease-in-out infinite;" onmouseover="this.style.transform='translateX(-4px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:34px">🎁</span>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:800;margin-bottom:2px;">المحطة السرية! 🔥</div>
+            <div style="font-size:11px;color:var(--gold2);">نقاط مضاعفة • متاحة الآن</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:16px;margin-bottom:4px;">🎯</div>
+            <div style="font-size:10px;color:var(--gold);font-weight:800;">+40 XP</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></button>
+      <button class="nav-item active" onclick="switchTab('stations')"><span class="nav-icon">📍</span><span class="nav-label">المحطات</span></button>
+      <button class="nav-item" onclick="switchTab('teams')"><span class="nav-icon">👥</span><span class="nav-label">الفرق</span></button>
+      <button class="nav-item" onclick="switchTab('leaderboard')"><span class="nav-icon">🏆</span><span class="nav-label">الترتيب</span></button>
+      <button class="nav-item" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: TEAMS ========== -->
+  <div class="screen" id="teamsScreen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-icon">👥</span>
+        <span class="topbar-name">الفرق</span>
+      </div>
+    </div>
+
+    <div class="scroll-body" style="padding:0 16px;">
+      <!-- My Team big card -->
+      <div class="team-card" style="margin:0 0 16px;">
+        <div style="font-size:10px;color:var(--violet);font-weight:800;letter-spacing:2px;margin-bottom:14px;">فريقك</div>
+        <div class="team-header">
+          <div class="team-info">
+            <div class="team-badge">⚡</div>
+            <div>
+              <div class="team-name">فريق البرق</div>
+              <div class="team-class"></div>
+            </div>
+          </div>
+          <div class="team-rank-pill">#2 المدرسة</div>
+        </div>
+
+        <div class="team-members-row">
+          <div class="member-avatar online">👦</div>
+          <div class="member-avatar online">👧</div>
+          <div class="member-avatar">🧑</div>
+          <div class="member-avatar online">👩</div>
+          <div class="invite-avatar" onclick="openInvite()">+</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+          <div style="background:rgba(0,0,0,0.3);border-radius:var(--r-sm);padding:10px;text-align:center;">
+            <div style="font-size:18px;font-weight:900;color:#a78bfa;">2,840</div>
+            <div style="font-size:9px;color:var(--text3);">XP المجموع</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.3);border-radius:var(--r-sm);padding:10px;text-align:center;">
+            <div style="font-size:18px;font-weight:900;color:var(--gold);">4</div>
+            <div style="font-size:9px;color:var(--text3);">أعضاء نشطون</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.3);border-radius:var(--r-sm);padding:10px;text-align:center;">
+            <div style="font-size:18px;font-weight:900;color:var(--emerald);">12</div>
+            <div style="font-size:9px;color:var(--text3);">أيام متواصلة</div>
+          </div>
+        </div>
+
+        <div class="team-xp-section" style="margin-bottom:14px;">
+          <div class="team-xp-header">
+            <span class="team-xp-label">التقدم نحو المركز الأول</span>
+            <span class="team-xp-val">2,840 / 3,200</span>
+          </div>
+          <div class="team-bar-track"><div class="team-bar-fill" style="width:89%"></div></div>
+        </div>
+
+        <div class="team-actions">
+          <button class="team-btn" onclick="openInvite()">🔗 دعوة زميل (+50 XP)</button>
+          <div class="team-btn team-btn-primary" style="cursor:default;opacity:0.5;font-family:'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;color:#a78bfa;">📊 لوحة التحكم <span style="font-size:9px;background:rgba(139,92,246,0.15);border-radius:100px;padding:2px 6px;border:1px solid rgba(139,92,246,0.2);">قريباً</span></div>
+        </div>
+      </div>
+
+      <!-- Team Leaderboard -->
+      <div style="font-size:13px;font-weight:800;margin-bottom:12px;color:var(--text2);">🏆 ترتيب الفرق في المدرسة</div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;margin-bottom:80px;background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-lg);text-align:center;">
+        <div style="font-size:56px;margin-bottom:16px;filter:drop-shadow(0 0 16px rgba(139,92,246,0.4));">👥</div>
+        <div style="font-size:16px;font-weight:900;margin-bottom:8px;background:linear-gradient(135deg,#a78bfa,var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">ترتيب الفرق</div>
+        <div style="font-size:12px;color:var(--text2);line-height:2;max-width:240px;">
+          ستظهر هنا الفرق وترتيبها بعد تشكيل الفرق وبدء المبادرة<br>
+          <span style="color:var(--emerald);font-weight:700;">كوّن فريقك الآن وابدأ المنافسة!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></button>
+      <button class="nav-item" onclick="switchTab('stations')"><span class="nav-icon">📍</span><span class="nav-label">المحطات</span></button>
+      <button class="nav-item active" onclick="switchTab('teams')"><span class="nav-icon">👥</span><span class="nav-label">الفرق</span></button>
+      <button class="nav-item" onclick="switchTab('leaderboard')"><span class="nav-icon">🏆</span><span class="nav-label">الترتيب</span></button>
+      <button class="nav-item" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN: LEADERBOARD ========== -->
+  <div class="screen" id="leaderboardScreen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-icon">🏆</span>
+        <span class="topbar-name">المتصدرون</span>
+      </div>
+    </div>
+
+    <div class="scroll-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px;text-align:center;">
+      <div style="font-size:70px;margin-bottom:20px;filter:drop-shadow(0 0 20px rgba(245,200,66,0.5));">🏆</div>
+      <div style="font-size:20px;font-weight:900;margin-bottom:12px;background:linear-gradient(135deg,var(--gold),var(--emerald));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">قائمة المتصدرين</div>
+      <div style="font-size:13px;color:var(--text2);line-height:2;max-width:280px;margin-bottom:28px;">
+        ستظهر هنا أسماء الطلاب وترتيبهم بعد بدء المبادرة<br>
+        <span style="color:var(--emerald);font-weight:700;">واصل تسجيل دخولك اليومي لتحتل مكانك!</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--r-lg);padding:20px 36px;">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px;letter-spacing:1px;">ترتيبك الحالي</div>
+        <div style="font-size:40px;font-weight:900;color:var(--gold);">#--</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px;">سيُحدَّث فور بدء المنافسة</div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></button>
+      <button class="nav-item" onclick="switchTab('stations')"><span class="nav-icon">📍</span><span class="nav-label">المحطات</span></button>
+      <button class="nav-item" onclick="switchTab('teams')"><span class="nav-icon">👥</span><span class="nav-label">الفرق</span></button>
+      <button class="nav-item active" onclick="switchTab('leaderboard')"><span class="nav-icon">🏆</span><span class="nav-label">الترتيب</span></button>
+      <button class="nav-item" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></button>
+    </div>
+  </div>
+
+    <!-- ========== SCREEN: PROFILE ========== -->
+  <div class="screen" id="profileScreen">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-icon">👤</span>
+        <span class="topbar-name">حسابي</span>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="showToast('⚙️ الإعدادات قريباً!')">⚙️</button>
+      </div>
+    </div>
+
+    <div class="scroll-body" style="padding:0 16px;padding-bottom:80px;">
+
+      <div class="profile-hero">
+        <div style="position:absolute;top:-40%;right:-20%;width:200px;height:200px;background:radial-gradient(circle,rgba(0,193,112,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+        <div class="profile-avatar">🧑</div>
+        <div class="profile-name" id="profileName">الطالب</div>
+        <div class="profile-class" id="profileClass"></div>
+        <div class="profile-level-row">🌙 نجم رمضان • المستوى 3</div>
+      </div>
+
+      <div class="h16"></div>
+
+      <!-- Profile Stats -->
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;">
+        <div style="background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-md);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--gold);">680</div>
+          <div style="font-size:11px;color:var(--text3);">⚡ إجمالي XP</div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-md);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--rose);">🔥 12</div>
+          <div style="font-size:11px;color:var(--text3);">يوماً متواصلاً</div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-md);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--emerald);">36</div>
+          <div style="font-size:11px;color:var(--text3);">📍 محطات أُتمّت</div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-md);padding:16px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--gold);">⭐ 8</div>
+          <div style="font-size:11px;color:var(--text3);">نجوم رمضان</div>
+        </div>
+      </div>
+
+      <!-- All Badges -->
+      <div style="font-size:13px;font-weight:800;margin-bottom:12px;">🏅 جميع الإنجازات</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;">
+        <div class="badge-item" onclick="showToast('🌅 بطل الفجر - تم فتحه!')"><div class="badge-circle earned" style="width:60px;height:60px;">🌅</div><div class="badge-lbl earned-lbl">بطل الفجر</div></div>
+        <div class="badge-item" onclick="showToast('🔥 سلسلة ملتهبة - تم فتحه!')"><div class="badge-circle earned" style="width:60px;height:60px;">🔥</div><div class="badge-lbl earned-lbl">سلسلة ملتهبة</div></div>
+        <div class="badge-item" onclick="showToast('📖 قارئ القرآن - تم فتحه!')"><div class="badge-circle earned" style="width:60px;height:60px;">📖</div><div class="badge-lbl earned-lbl">قارئ القرآن</div></div>
+        <div class="badge-item" onclick="showToast('🤝 روح الفريق - تم فتحه!')"><div class="badge-circle earned" style="width:60px;height:60px;">🤝</div><div class="badge-lbl earned-lbl">روح الفريق</div></div>
+        <div class="badge-item" onclick="showToast('🔒 أكمل 5 محطات يومياً لمدة 3 أيام لفتح هذا!')"><div class="badge-circle locked-badge" style="width:60px;height:60px;">⚡</div><div class="badge-lbl">الصاعق</div></div>
+        <div class="badge-item" onclick="showToast('🔒 ادعُ 3 زملاء للتطبيق!')"><div class="badge-circle locked-badge" style="width:60px;height:60px;">👑</div><div class="badge-lbl">قائد الفريق</div></div>
+        <div class="badge-item" onclick="showToast('🔒 أكمل رمضان كاملاً بدون انقطاع!')"><div class="badge-circle locked-badge" style="width:60px;height:60px;">🌙</div><div class="badge-lbl">سيد رمضان</div></div>
+        <div class="badge-item" onclick="showToast('🔒 أجب على 100 سؤال تفكير نقدي!')"><div class="badge-circle locked-badge" style="width:60px;height:60px;">🧠</div><div class="badge-lbl">المفكر</div></div>
+      </div>
+
+      <!-- XP History -->
+      <div style="background:var(--bg-card);border:1px solid var(--border3);border-radius:var(--r-md);padding:16px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:var(--text3);text-transform:uppercase;margin-bottom:14px;">سجل XP هذا الأسبوع</div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:60px;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,var(--emerald2),var(--emerald));border-radius:4px 4px 0 0;height:70%;"></div>
+            <div style="font-size:8px;color:var(--text3);">س</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,var(--emerald2),var(--emerald));border-radius:4px 4px 0 0;height:55%;"></div>
+            <div style="font-size:8px;color:var(--text3);">ح</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,var(--emerald2),var(--emerald));border-radius:4px 4px 0 0;height:90%;"></div>
+            <div style="font-size:8px;color:var(--text3);">ن</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,var(--emerald2),var(--emerald));border-radius:4px 4px 0 0;height:65%;"></div>
+            <div style="font-size:8px;color:var(--text3);">ث</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,var(--emerald2),var(--emerald));border-radius:4px 4px 0 0;height:80%;"></div>
+            <div style="font-size:8px;color:var(--text3);">ر</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,var(--gold3),var(--gold));border-radius:4px 4px 0 0;height:100%;box-shadow:0 0 8px rgba(245,200,66,0.4);"></div>
+            <div style="font-size:8px;color:var(--text3);">خ</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;background:linear-gradient(to top,rgba(0,193,112,0.3),rgba(0,193,112,0.1));border-radius:4px 4px 0 0;height:35%;border:1px dashed rgba(0,193,112,0.3);"></div>
+            <div style="font-size:8px;color:var(--gold);">ج</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span></button>
+      <button class="nav-item" onclick="switchTab('stations')"><span class="nav-icon">📍</span><span class="nav-label">المحطات</span></button>
+      <button class="nav-item" onclick="switchTab('teams')"><span class="nav-icon">👥</span><span class="nav-label">الفرق</span></button>
+      <button class="nav-item" onclick="switchTab('leaderboard')"><span class="nav-icon">🏆</span><span class="nav-label">الترتيب</span></button>
+      <button class="nav-item active" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span class="nav-label">حسابي</span></button>
+    </div>
+  </div>
+
+</div><!-- end app-shell -->
+
+<script>
+/* ============================================================
+   CANVAS ANIMATED BACKGROUND
+   ============================================================ */
+(function() {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars = [], particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Stars
+  for (let i = 0; i < 120; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.2,
+      a: Math.random(),
+      speed: Math.random() * 0.008 + 0.002,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  // Floating particles
+  for (let i = 0; i < 15; i++) {
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vy: -(Math.random() * 0.3 + 0.1),
+      r: Math.random() * 2 + 1,
+      a: Math.random() * 0.4 + 0.1,
+      gold: Math.random() > 0.5
+    });
+  }
+
+  let t = 0;
+  function draw() {
+    t += 0.01;
+    ctx.clearRect(0, 0, W, H);
+
+    // Atmospheric gradient
+    const grad = ctx.createRadialGradient(W*0.5, H*0.2, 0, W*0.5, H*0.2, H*0.8);
+    grad.addColorStop(0, 'rgba(0,193,112,0.03)');
+    grad.addColorStop(0.5, 'rgba(245,200,66,0.02)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Draw stars
+    stars.forEach(s => {
+      const alpha = 0.2 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed * 100 + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha * s.a})`;
+      ctx.fill();
+    });
+
+    // Floating gold particles
+    particles.forEach(p => {
+      p.y += p.vy;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.gold
+        ? `rgba(245,200,66,${p.a * (0.5 + 0.5 * Math.sin(t*2 + p.x))})`
+        : `rgba(0,193,112,${p.a * (0.5 + 0.5 * Math.sin(t*2 + p.y))})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+let appState = {
+  name: 'الطالب',
+  cls: '',
+  xp: 680,
+  completed: {}
+};
+
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+let selectedClass = '';
+
+function selectClass(btn) {
+  document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  selectedClass = btn.textContent;
+}
+
+function enterApp() {
+  const nameEl = document.getElementById('studentName');
+  const name = nameEl.value.trim();
+  if (!name) { showToast('✏️ الرجاء إدخال اسمك أولاً', false); nameEl.focus(); return; }
+  if (!selectedClass) { showToast('📚 الرجاء اختيار صفك', false); return; }
+
+  appState.name = name;
+  appState.cls  = selectedClass;
+
+  document.getElementById('heroName').textContent    = name;
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('profileClass').textContent = `الصف ${selectedClass}`;
+
+  showScreen('homeScreen');
+
+  setTimeout(() => showToast('🌙 رمضان كريم! أهلاً بك في المبادرة', true), 600);
+  setTimeout(() => showToast('🎁 المحطة السرية متاحة الآن! لا تفوّتها', true), 3200);
+}
+
+/* ============================================================
+   SCREEN MANAGEMENT
+   ============================================================ */
+const screenMap = {
+  home:        'homeScreen',
+  stations:    'stationsScreen',
+  teams:       'teamsScreen',
+  leaderboard: 'leaderboardScreen',
+  profile:     'profileScreen'
+};
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function switchTab(tab) {
+  showScreen(screenMap[tab]);
+}
+
+/* ============================================================
+   STATION MODAL
+   ============================================================ */
+function openStation(emoji, title, sub, xp, id) {
+  if (appState.completed[id]) {
+    showToast('✅ لقد أتممت هذه المحطة اليوم بالفعل!', false);
+    return;
+  }
+  document.getElementById('sheetEmoji').textContent = emoji;
+  document.getElementById('sheetTitle').textContent  = title;
+  document.getElementById('sheetSub').textContent   = sub;
+  document.getElementById('sheetXP').textContent    = `+${xp} XP`;
+  document.getElementById('sheetInput').value       = '';
+  document.getElementById('stationModal').setAttribute('data-id', id);
+  document.getElementById('stationModal').setAttribute('data-xp', xp);
+  document.getElementById('stationModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('stationModal').classList.remove('open');
+}
+
+function completeStation() {
+  const modal = document.getElementById('stationModal');
+  const id  = modal.getAttribute('data-id');
+  const xp  = parseInt(modal.getAttribute('data-xp'));
+  const answer = document.getElementById('sheetInput').value.trim();
+
+  if (!answer && id !== 'morning') {
+    showToast('✏️ الرجاء كتابة إجابتك أولاً!', false);
+    return;
+  }
+
+  appState.completed[id] = true;
+  appState.xp += xp;
+
+  document.getElementById('totalXPDisplay').textContent = appState.xp;
+
+  closeModal();
+  setTimeout(() => showToast(`🌟 رائع! حصلت على +${xp} XP`, true), 200);
+
+  if (id === 'bonus') {
+    setTimeout(() => showToast('🏅 إنجاز جديد: محلل خبير! تم فتحه', true), 2500);
+  }
+
+  // Update XP bar
+  const pct = Math.min(100, Math.round((appState.xp / 1000) * 100));
+  document.getElementById('mainXPBar').style.width = pct + '%';
+}
+
+/* ============================================================
+   INVITE MODAL
+   ============================================================ */
+function openInvite() {
+  document.getElementById('inviteModal').classList.add('open');
+}
+function closeInvite() {
+  document.getElementById('inviteModal').classList.remove('open');
+}
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) {
+      overlay.classList.remove('open');
+    }
+  });
+});
+
+/* ============================================================
+   TOAST SYSTEM
+   ============================================================ */
+let toastTimeout;
+function showToast(msg, isGood = true) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isGood ? '' : ' gold');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ============================================================
+   AUTO TRIGGERS
+   ============================================================ */
+// Show bonus station notification after delay
+setTimeout(() => {
+  if (document.getElementById('homeScreen').classList.contains('active')) return;
+}, 1000);
+
+// ── Share Function ──
+function shareContent() {
+  const text = '🌙 «من صام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»\n\nمبادرة رمضانيات | مجمّع السحن التعليمي\nالمعلمة: نوره المالكي';
+  if (navigator.share) {
+    navigator.share({ title: 'رمضانيات 🌙', text: text })
+      .catch(() => copyFallback(text));
+  } else {
+    copyFallback(text);
+  }
+}
+function copyFallback(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('📋 تم النسخ! شاركه مع زملائك', true));
+  } else {
+    showToast('📤 شارك هذه المبادرة مع زملائك!', true);
+  }
+}
+
+</script>
+</body>
+</html>
